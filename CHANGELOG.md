@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.5.0 - 2026-12-02
+
+Requires quonfig (sdk-ruby) 2.3.0 or newer; the floor was `>= 2.2.0` (qfg-8seuf.24). sdk-ruby 2.3.0
+is the first release that reads secrets from the workspace's `secrets/` directory in the qf1 format,
+so the provider can now serve those values: a `fetch_*_value` call on a secret returns its decrypted
+value once the runtime holds the keyset (`QUONFIG_KEYSET` or `QUONFIG_KEYSET_<NAME>`). A secret
+the runtime cannot decrypt returns your default with reason `ERROR` and error code `GENERAL`.
+
+Values that relied on the old `decryptWith` no longer decrypt, same as in sdk-ruby 2.3.0: a read
+returns your default with reason `ERROR` and error code `GENERAL`. Move each such value to
+`secrets/` with the `qfg` CLI before upgrading. Nothing else in the provider changes. This is a
+minor release because a runtime dependency floor moved.
+
 ## 2.4.0 - 2026-11-12
 
 Requires quonfig (sdk-ruby) 2.2.0 or newer; the floor was `>= 2.1.0` (qfg-ln7d). sdk-ruby 2.2.0 is
