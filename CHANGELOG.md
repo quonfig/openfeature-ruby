@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 3.0.0 - 2026-12-15
 
 Moves to quonfig (sdk-ruby) 3.0.0, the parent SDK's new major (qfg-8seuf.29.14). The runtime floor
 moves from `>= 2.3.0` to `>= 3.0.0`. It stays a plain `>=` floor, as in every earlier release,
