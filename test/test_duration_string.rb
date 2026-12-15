@@ -125,10 +125,11 @@ class TestDurationString < Minitest::Test
 
   # 2.2.0 is the first quonfig whose details report PARSE_ERROR (qfg-wg1n);
   # the provider maps the SDK's error code as-is (qfg-ln7d). 2.3.0 is the
-  # first that reads secrets/ in the qf1 format (qfg-8seuf.24).
-  def test_gemspec_requires_quonfig_2_3
+  # first that reads secrets/ in the qf1 format (qfg-8seuf.24). 3.0.0 is the
+  # major that removes the old decryptWith format (qfg-8seuf.29.14).
+  def test_gemspec_requires_quonfig_3_0
     spec = Gem::Specification.load(File.expand_path('../quonfig-openfeature.gemspec', __dir__))
     dep = spec.runtime_dependencies.find { |d| d.name == 'quonfig' }
-    assert_equal Gem::Requirement.new('>= 2.3.0'), dep.requirement
+    assert_equal Gem::Requirement.new('>= 3.0.0'), dep.requirement
   end
 end

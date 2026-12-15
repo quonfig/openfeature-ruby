@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased
+
+Moves to quonfig (sdk-ruby) 3.0.0, the parent SDK's new major (qfg-8seuf.29.14). The runtime floor
+moves from `>= 2.3.0` to `>= 3.0.0`. It stays a plain `>=` floor, as in every earlier release,
+because `release.yml` reads that version to wait for it on RubyGems.
+
+- **The client type the provider exposes changes.** `Quonfig::OpenFeature::Provider#client` now
+  returns a sdk-ruby 3.x `Quonfig::Client`. Code that uses that escape hatch gets the 3.0.0
+  behaviour: `Quonfig::Encryption` and `Quonfig::Value#decrypt_with` are gone, a value still carrying
+  the old `decryptWith` field is served as stored instead of failing, and `DecryptionError#code` is
+  available beside `#qf1_code`. See the sdk-ruby 3.0.0 changelog.
+- Through the provider, a value still in the old `decryptWith` format now returns its stored value
+  with a success reason, where 2.5.0 returned your default with `ERROR` / `GENERAL`. Move such values
+  to `secrets/` with `qfg secret migrate`.
+- No provider code changed; the suite passes against both the released quonfig 3.0.0 and sdk-ruby
+  main. The test that pins the gemspec floor now expects `>= 3.0.0`.
+
 ## 2.5.0 - 2026-12-02
 
 Requires quonfig (sdk-ruby) 2.3.0 or newer; the floor was `>= 2.2.0` (qfg-8seuf.24). sdk-ruby 2.3.0
